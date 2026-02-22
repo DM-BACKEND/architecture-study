@@ -1,13 +1,13 @@
 package com.example.architecturestudy.controller;
 
-import com.example.architecturestudy.dto.GetTodoRes;
-import com.example.architecturestudy.dto.GetTodosRes;
-import com.example.architecturestudy.dto.SaveTodoReq;
-import com.example.architecturestudy.dto.SaveTodoRes;
-import com.example.architecturestudy.dto.UpdateTodoReq;
-import com.example.architecturestudy.dto.UpdateTodoRes;
-import com.example.architecturestudy.dto.UpdateTodoStatusReq;
-import com.example.architecturestudy.dto.UpdateTodoStatusRes;
+import com.example.architecturestudy.dto.todo.GetTodoRes;
+import com.example.architecturestudy.dto.todo.GetTodosRes;
+import com.example.architecturestudy.dto.todo.SaveTodoReq;
+import com.example.architecturestudy.dto.todo.SaveTodoRes;
+import com.example.architecturestudy.dto.todo.UpdateTodoReq;
+import com.example.architecturestudy.dto.todo.UpdateTodoRes;
+import com.example.architecturestudy.dto.todo.UpdateTodoStatusReq;
+import com.example.architecturestudy.dto.todo.UpdateTodoStatusRes;
 import com.example.architecturestudy.service.TodoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

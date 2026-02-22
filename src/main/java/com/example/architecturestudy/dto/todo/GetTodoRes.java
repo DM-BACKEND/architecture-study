@@ -1,4 +1,4 @@
-package com.example.architecturestudy.dto;
+package com.example.architecturestudy.dto.todo;
 
 import com.example.architecturestudy.entity.TodoEntity;
 import com.example.architecturestudy.entity.enums.TodoStatus;

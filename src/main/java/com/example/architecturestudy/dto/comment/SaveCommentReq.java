@@ -1,4 +1,4 @@
-package com.example.architecturestudy.dto;
+package com.example.architecturestudy.dto.comment;
 
 import com.example.architecturestudy.entity.CommentEntity;
 import com.example.architecturestudy.entity.TodoEntity;

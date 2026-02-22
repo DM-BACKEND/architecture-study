@@ -1,5 +1,6 @@
-package com.example.architecturestudy.dto;
+package com.example.architecturestudy.dto.todo;
 
+import com.example.architecturestudy.entity.TodoEntity;
 import com.example.architecturestudy.entity.enums.TodoStatus;
 
 import java.time.LocalDateTime;
@@ -17,7 +18,7 @@ public record GetTodosRes(
             LocalDateTime createdAt,
             LocalDateTime updatedAt
     ) {
-        public static Todo from(com.example.architecturestudy.entity.TodoEntity todo) {
+        public static Todo from(TodoEntity todo) {
             return new Todo(
                     todo.getId(),
                     todo.getTitle(),

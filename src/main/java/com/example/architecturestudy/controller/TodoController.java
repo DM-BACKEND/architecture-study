@@ -26,8 +26,8 @@ public class TodoController {
     private final TodoService todoService;
 
     @PostMapping("/todos")
-    public ResponseEntity<SaveTodoRes> save(@RequestBody @Valid SaveTodoReq req) {
-        return ResponseEntity.ok(todoService.save(req));
+    public ResponseEntity<SaveTodoRes> saveTodo(@RequestBody @Valid SaveTodoReq req) {
+        return ResponseEntity.ok(todoService.saveTodo(req));
     }
 
     @GetMapping("/todos")

@@ -26,7 +26,7 @@ public class TodoService {
     private final TodoRepository todoRepository;
 
     @Transactional
-    public SaveTodoRes save(SaveTodoReq req) {
+    public SaveTodoRes saveTodo(SaveTodoReq req) {
         TodoEntity todo = todoRepository.save(req.toEntity());
         return SaveTodoRes.from(todo);
     }

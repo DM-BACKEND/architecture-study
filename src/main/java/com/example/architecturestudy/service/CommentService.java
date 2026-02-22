@@ -20,7 +20,7 @@ public class CommentService {
     private final TodoRepository todoRepository;
 
     @Transactional
-    public SaveCommentRes save(Long todoId, SaveCommentReq req) {
+    public SaveCommentRes saveComment(Long todoId, SaveCommentReq req) {
         TodoEntity todo = todoRepository.findById(todoId)
                 .orElseThrow(() -> new IllegalArgumentException("엔티티를 발견할 수 없습니다."));
         CommentEntity comment = commentRepository.save(req.toEntity(todo));
@@ -29,5 +29,12 @@ public class CommentService {
 
     public GetCommentsRes getComments(Long todoId) {
         return GetCommentsRes.from(commentRepository.findByTodoIdOrderByCreatedAtDesc(todoId));
+    }
+
+    @Transactional
+    public void deleteComment(Long commentId) {
+        CommentEntity comment = commentRepository.findById(commentId)
+                .orElseThrow(() -> new IllegalArgumentException("엔티티를 발견할 수 없습니다."));
+        commentRepository.delete(comment);
     }
 }

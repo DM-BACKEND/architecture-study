@@ -8,4 +8,6 @@ import java.util.List;
 public interface CommentRepository extends JpaRepository<CommentEntity, Long> {
 
     List<CommentEntity> findByTodoIdOrderByCreatedAtDesc(Long todoId);
+
+    void deleteByTodoId(Long todoId);
 }

@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -48,5 +49,11 @@ public class TodoController {
     @PatchMapping("/todos/{id}/status")
     public ResponseEntity<UpdateTodoStatusRes> updateTodoStatus(@PathVariable Long id, @RequestBody @Valid UpdateTodoStatusReq req) {
         return ResponseEntity.ok(todoService.updateTodoStatus(id, req));
+    }
+
+    @DeleteMapping("/todos/{id}")
+    public ResponseEntity<Void> deleteTodo(@PathVariable Long id) {
+        todoService.deleteTodo(id);
+        return ResponseEntity.noContent().build();
     }
 }

@@ -9,6 +9,7 @@ import com.example.architecturestudy.dto.todo.UpdateTodoRes;
 import com.example.architecturestudy.dto.todo.UpdateTodoStatusReq;
 import com.example.architecturestudy.dto.todo.UpdateTodoStatusRes;
 import com.example.architecturestudy.entity.TodoEntity;
+import com.example.architecturestudy.repository.CommentRepository;
 import com.example.architecturestudy.repository.TodoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,6 +25,7 @@ import java.util.List;
 public class TodoService {
 
     private final TodoRepository todoRepository;
+    private final CommentRepository commentRepository;
 
     @Transactional
     public SaveTodoRes saveTodo(SaveTodoReq req) {
@@ -58,5 +60,13 @@ public class TodoService {
                 .orElseThrow(() -> new IllegalArgumentException("엔티티를 발견할 수 없습니다."));
         todo.updateStatus(req.status());
         return UpdateTodoStatusRes.from(todo);
+    }
+
+    @Transactional
+    public void deleteTodo(Long id) {
+        TodoEntity todo = todoRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("엔티티를 발견할 수 없습니다."));
+        commentRepository.deleteByTodoId(todo.getId());
+        todoRepository.delete(todo);
     }
 }

@@ -8,9 +8,13 @@ import com.example.architecturestudy.dto.todo.UpdateTodoReq;
 import com.example.architecturestudy.dto.todo.UpdateTodoRes;
 import com.example.architecturestudy.dto.todo.UpdateTodoStatusReq;
 import com.example.architecturestudy.dto.todo.UpdateTodoStatusRes;
+import com.example.architecturestudy.entity.TagEntity;
 import com.example.architecturestudy.entity.TodoEntity;
+import com.example.architecturestudy.entity.TodoTagEntity;
 import com.example.architecturestudy.repository.CommentRepository;
+import com.example.architecturestudy.repository.TagRepository;
 import com.example.architecturestudy.repository.TodoRepository;
+import com.example.architecturestudy.repository.TodoTagRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,10 +30,22 @@ public class TodoService {
 
     private final TodoRepository todoRepository;
     private final CommentRepository commentRepository;
+    private final TagRepository tagRepository;
+    private final TodoTagRepository todoTagRepository;
 
     @Transactional
     public SaveTodoRes saveTodo(SaveTodoReq req) {
         TodoEntity todo = todoRepository.save(req.toEntity());
+
+        // tag 연결
+        if (req.tagIds() != null && !req.tagIds().isEmpty()) {
+            List<TagEntity> tags = tagRepository.findAllById(req.tagIds());
+            List<TodoTagEntity> todoTags = tags.stream()
+                    .map(tag -> TodoTagEntity.builder().tag(tag).todo(todo).build())
+                    .toList();
+            todoTagRepository.saveAll(todoTags);
+        }
+
         return SaveTodoRes.from(todo);
     }
 

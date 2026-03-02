@@ -51,7 +51,10 @@ public class TodoService {
 
     public GetTodosRes getTodos() {
         List<GetTodosRes.Todo> todos = todoRepository.findAll(Sort.by(Sort.Direction.DESC, "createdAt")).stream()
-                .map(GetTodosRes.Todo::from)
+                .map(todo -> {
+                    List<TodoTagEntity> todoTags = todoTagRepository.findByTodoId(todo.getId());
+                    return GetTodosRes.Todo.from(todo, todoTags);
+                })
                 .toList();
         return new GetTodosRes(todos);
     }
@@ -59,7 +62,8 @@ public class TodoService {
     public GetTodoRes getTodo(Long id) {
         TodoEntity todo = todoRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("엔티티를 발견할 수 없습니다."));
-        return GetTodoRes.from(todo);
+        List<TodoTagEntity> todoTags = todoTagRepository.findByTodoId(todo.getId());
+        return GetTodoRes.from(todo, todoTags);
     }
 
     @Transactional
@@ -76,6 +80,20 @@ public class TodoService {
                 .orElseThrow(() -> new IllegalArgumentException("엔티티를 발견할 수 없습니다."));
         todo.updateStatus(req.status());
         return UpdateTodoStatusRes.from(todo);
+    }
+
+    @Transactional
+    public void addTagToTodo(Long todoId, Long tagId) {
+        TodoEntity todo = todoRepository.findById(todoId)
+                .orElseThrow(() -> new IllegalArgumentException("엔티티를 발견할 수 없습니다."));
+        TagEntity tag = tagRepository.findById(tagId)
+                .orElseThrow(() -> new IllegalArgumentException("엔티티를 발견할 수 없습니다."));
+        todoTagRepository.save(TodoTagEntity.builder().todo(todo).tag(tag).build());
+    }
+
+    @Transactional
+    public void removeTagFromTodo(Long todoId, Long tagId) {
+        todoTagRepository.deleteByTodoIdAndTagId(todoId, tagId);
     }
 
     @Transactional

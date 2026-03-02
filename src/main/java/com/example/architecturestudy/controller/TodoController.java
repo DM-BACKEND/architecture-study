@@ -51,6 +51,18 @@ public class TodoController {
         return ResponseEntity.ok(todoService.updateTodoStatus(id, req));
     }
 
+    @PostMapping("/todos/{todoId}/tags/{tagId}")
+    public ResponseEntity<Void> addTagToTodo(@PathVariable Long todoId, @PathVariable Long tagId) {
+        todoService.addTagToTodo(todoId, tagId);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/todos/{todoId}/tags/{tagId}")
+    public ResponseEntity<Void> removeTagFromTodo(@PathVariable Long todoId, @PathVariable Long tagId) {
+        todoService.removeTagFromTodo(todoId, tagId);
+        return ResponseEntity.noContent().build();
+    }
+
     @DeleteMapping("/todos/{id}")
     public ResponseEntity<Void> deleteTodo(@PathVariable Long id) {
         todoService.deleteTodo(id);

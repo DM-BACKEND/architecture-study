@@ -3,6 +3,8 @@ package com.example.architecturestudy.service;
 import com.example.architecturestudy.dto.comment.GetCommentsRes;
 import com.example.architecturestudy.dto.comment.SaveCommentReq;
 import com.example.architecturestudy.dto.comment.SaveCommentRes;
+import com.example.architecturestudy.dto.comment.UpdateCommentReq;
+import com.example.architecturestudy.dto.comment.UpdateCommentRes;
 import com.example.architecturestudy.entity.CommentEntity;
 import com.example.architecturestudy.entity.TodoEntity;
 import com.example.architecturestudy.repository.CommentRepository;
@@ -29,6 +31,14 @@ public class CommentService {
 
     public GetCommentsRes getComments(Long todoId) {
         return GetCommentsRes.from(commentRepository.findByTodoIdOrderByCreatedAtDesc(todoId));
+    }
+
+    @Transactional
+    public UpdateCommentRes updateComment(Long commentId, UpdateCommentReq req) {
+        CommentEntity comment = commentRepository.findById(commentId)
+                .orElseThrow(() -> new IllegalArgumentException("엔티티를 발견할 수 없습니다."));
+        comment.updateContent(req.content());
+        return UpdateCommentRes.from(comment);
     }
 
     @Transactional

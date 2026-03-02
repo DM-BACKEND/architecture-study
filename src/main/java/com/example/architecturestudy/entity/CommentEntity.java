@@ -29,4 +29,8 @@ public class CommentEntity extends BaseEntity {
         this.content = content;
         this.todo = todo;
     }
+
+    public void updateContent(String content) {
+        this.content = content;
+    }
 }
